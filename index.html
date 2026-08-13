@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="OpenStreetMap 검색 결과를 이용해 두 장소 사이의 직선거리를 계산합니다." />
+    <title>두 점 사이</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <span class="eyebrow">OPENSTREETMAP DISTANCE</span>
+        <h1>두 장소 사이,<br /><em>얼마나 멀까요?</em></h1>
+        <p>장소를 검색하고 실제 위치를 선택하면 두 지점 사이의 직선거리를 알려드려요.</p>
+      </header>
+
+      <section class="distance-card" aria-labelledby="search-title">
+        <h2 id="search-title" class="sr-only">장소 검색</h2>
+        <div class="route-line" aria-hidden="true">
+          <span class="point point-start"></span><span class="line"></span><span class="point point-end"></span>
+        </div>
+
+        <div class="fields">
+          <div class="place-field" data-field="start">
+            <label for="start-input">출발지</label>
+            <div class="input-wrap">
+              <input id="start-input" type="search" autocomplete="off" placeholder="예: 서울역" aria-autocomplete="list" aria-controls="start-results" />
+              <span class="spinner" aria-hidden="true"></span>
+            </div>
+            <div id="start-results" class="suggestions" role="listbox"></div>
+            <p class="selection" id="start-selection"></p>
+          </div>
+
+          <button class="swap-button" id="swap-button" type="button" aria-label="출발지와 도착지 바꾸기" title="출발지와 도착지 바꾸기">⇅</button>
+
+          <div class="place-field" data-field="end">
+            <label for="end-input">도착지</label>
+            <div class="input-wrap">
+              <input id="end-input" type="search" autocomplete="off" placeholder="예: 부산역" aria-autocomplete="list" aria-controls="end-results" />
+              <span class="spinner" aria-hidden="true"></span>
+            </div>
+            <div id="end-results" class="suggestions" role="listbox"></div>
+            <p class="selection" id="end-selection"></p>
+          </div>
+        </div>
+
+        <button id="calculate-button" class="calculate-button" type="button" disabled>거리 계산하기</button>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="result" class="result-card" aria-live="polite" hidden>
+        <p>두 지점 사이 직선거리</p>
+        <strong><span id="distance-value">0</span><small id="distance-unit">km</small></strong>
+        <div class="result-route">
+          <span id="result-start"></span><i></i><span id="result-end"></span>
+        </div>
+        <a id="map-link" href="#" target="_blank" rel="noopener noreferrer">지도에서 보기 <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <footer>
+        <p>검색 데이터 © OpenStreetMap contributors</p>
+      </footer>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
